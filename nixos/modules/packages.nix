@@ -3,7 +3,6 @@
 {
   environment.systemPackages = with pkgs; [
     vim
-    neovim
     wget
     git 
     curl
