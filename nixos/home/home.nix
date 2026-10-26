@@ -34,7 +34,7 @@ in
     enable = true;
 
     shellAliases = let
-      dir = "/home/point/flake-nixos";
+      dir = "/home/point/nixos";
     in {
       rebuild = "sudo nixos-rebuild switch --flake ${dir}#nixos";
       rb = "sudo nixos-rebuild switch --flake ${dir}#nixos";
