@@ -52,9 +52,14 @@ in
     withRuby = false;
     withPython3 = false;
 
+    initLua = ''
+      vim.opt.clipboard = "unnamedplus"
+    '';
     extraConfig = ''
       set number
     '';
+
+    extraPackages = [ pkgs.wl-clipboard ];
   };
 
   programs.git = {
@@ -152,12 +157,9 @@ in
   services.hyprpaper = {
     enable = true;
     settings = {
-      preload = [
-        "~/nixos/home/wallpaper.png"
-      ];
       wallpaper = [ {
         monitor = "";
-        path = "~/nixos/home/wallpaper.png";
+        path = "${./wp2.jpg}";
         }
       ];
     };
