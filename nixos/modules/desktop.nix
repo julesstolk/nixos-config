@@ -52,4 +52,7 @@
   console = {
     useXkbConfig = true; # use xkb.options in tty.
   };
+
+  # unreal engine multiplayer port open
+  networking.firewall.allowedUDPPorts = [ 7777 ];
 }
