@@ -18,6 +18,7 @@
     btop
     home-manager
     lact
+    btop
     
     grimblast # screenshot
     mpv

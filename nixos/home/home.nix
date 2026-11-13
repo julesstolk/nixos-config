@@ -9,6 +9,14 @@ in
 
   home.stateVersion = "25.05";
 
+  sops = {
+    age.keyFile = "/home/point/.config/sops/age/keys.txt";
+    defaultSopsFile = ../../secrets/secrets.yaml;
+    
+    secrets.github_username = { };
+    secrets.github_email = { };
+  };
+
   home.pointerCursor = {
     gtk.enable = true;
 
@@ -54,6 +62,10 @@ in
 
     initLua = ''
       vim.opt.clipboard = "unnamedplus"
+      vim.opt.tabstop = 2
+      vim.opt.shiftwidth = 2
+			vim.opt.softtabstop = 2
+			vim.opt.expandtab = true
     '';
     extraConfig = ''
       set number
@@ -66,18 +78,23 @@ in
     enable = true;
     
     settings = {
-      user = {
-        name = "jstolk";
-        email = "julesstolk+github@gmail.com";
-      };
       init.defaultBranch = "main";
       safe.directory = "/etc/nixos";
       core.askPass = "";
     };
+
+    includes = [ { path = config.sops.templates."git-user".path; } ];
   };
 
   # git ssh key
   services.ssh-agent.enable = true;
+
+  # git credentials
+  sops.templates."git-user".content = ''
+    [user]
+      name = ${config.sops.placeholder.github_username}
+      email = ${config.sops.placeholder.github_email}
+  '';
   
   programs.ssh = {
     enable = true;
