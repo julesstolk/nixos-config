@@ -31,6 +31,7 @@
     prismlauncher
 
     vulkan-tools
+    rocmPackages.rocm-smi
 
     qbittorrent
     kdePackages.qtsvg
