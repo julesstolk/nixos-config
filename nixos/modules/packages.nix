@@ -10,7 +10,6 @@
     wofi
     zip
     unzip
-    awww   # wallpaper
     pavucontrol # audio gui
     parted
     systemd
